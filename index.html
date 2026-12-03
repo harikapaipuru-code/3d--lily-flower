@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Animated Lily Flower</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at 50% 35%,
+    #263e45, #101d25 65%, #071116);
+  font-family: Georgia, serif;
+  color: white;
+}
+
+.scene {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+
+.scene:active {
+  cursor: grabbing;
+}
+
+.plant {
+  position: relative;
+  width: 320px;
+  height: 480px;
+  transform-style: preserve-3d;
+  animation: sway 5s ease-in-out infinite;
+  transform: rotateX(-8deg);
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotateX(-8deg) rotateZ(-3deg); }
+  50% { transform: rotateX(-8deg) rotateZ(3deg); }
+}
+
+/* Stem */
+
+.stem {
+  position: absolute;
+  width: 12px;
+  height: 300px;
+  left: 154px;
+  top: 175px;
+  border-radius: 50%;
+  background: linear-gradient(90deg,
+    #164b29, #65a54a, #b0d36a, #246032);
+  transform: rotate(5deg);
+  box-shadow: 2px 0 8px #071b10;
+}
+
+/* Leaves */
+
+.leaf {
+  position: absolute;
+  width: 120px;
+  height: 48px;
+  background: linear-gradient(140deg,
+    #a6cb67, #438b43 55%, #174a2c);
+  border-radius: 100% 0 100% 0;
+  box-shadow: inset 0 -5px 8px #143d24;
+  transform-origin: right center;
+}
+
+.leaf::after {
+  content: "";
+  position: absolute;
+  width: 90%;
+  height: 1px;
+  background: #c6e58b;
+  top: 50%;
+  left: 5%;
+  transform: rotate(-10deg);
+}
+
+.leaf.one {
+  left: 50px;
+  top: 300px;
+  transform: rotate(15deg);
+}
+
+.leaf.two {
+  left: 150px;
+  top: 365px;
+  transform: scaleX(-1) rotate(25deg);
+}
+
+.leaf.three {
+  left: 65px;
+  top: 235px;
+  transform: rotate(-20deg) scale(.7);
+}
+
+/* Flower head */
+
+.flower {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  left: 10px;
+  top: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(18deg);
+  animation: bloom 7s ease-in-out infinite;
+}
+
+@keyframes bloom {
+  0%, 100% { transform: rotateX(18deg) rotateZ(-4deg); }
+  50% { transform: rotateX(24deg) rotateZ(4deg); }
+}
+
+.petal {
+  position: absolute;
+  width: 112px;
+  height: 170px;
+  left: 94px;
+  top: 48px;
+  transform-origin: 50% 90%;
+  border-radius: 55% 55% 48% 48% / 70% 70% 35% 35%;
+  background:
+    radial-gradient(ellipse at 50% 85%,
+      #ef9cae 0%, #f8c7d0 17%,
+      transparent 48%),
+    linear-gradient(100deg,
+      #d8d8d9, #ffffff 28%,
+      #fffafa 70%, #d8dce2);
+  box-shadow:
+    inset 5px 0 10px rgba(255,255,255,.8),
+    inset -5px 0 12px rgba(170,155,170,.2),
+    0 5px 15px rgba(0,0,0,.2);
+  animation: petalMove 4s ease-in-out infinite;
+}
+
+.petal:nth-child(1) {
+  transform: rotateY(0deg) translateZ(35px) rotateX(-12deg);
+}
+
+.petal:nth-child(2) {
+  transform: rotateY(60deg) translateZ(35px) rotateX(-12deg);
+}
+
+.petal:nth-child(3) {
+  transform: rotateY(120deg) translateZ(35px) rotateX(-12deg);
+}
+
+.petal:nth-child(4) {
+  transform: rotateY(180deg) translateZ(35px) rotateX(-12deg);
+}
+
+.petal:nth-child(5) {
+  transform: rotateY(240deg) translateZ(35px) rotateX(-12deg);
+}
+
+.petal:nth-child(6) {
+  transform: rotateY(300deg) translateZ(35px) rotateX(-12deg);
+}
+
+@keyframes petalMove {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: 4px; }
+}
+
+/* Centre */
+
+.center {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  background: radial-gradient(circle,
+    #f5bd53, #d47a25 60%, #8b491b);
+  border-radius: 50%;
+  top: 155px;
+  left: 126px;
+  transform: translateZ(75px);
+  box-shadow: 0 0 20px #e7a54e;
+}
+
+/* Stamens */
+
+.stamen {
+  position: absolute;
+  width: 5px;
+  height: 80px;
+  left: 148px;
+  top: 100px;
+  background: linear-gradient(90deg, #b47a28, #f7d56b);
+  border-radius: 5px;
+  transform-origin: bottom;
+  transform: translateZ(90px);
+}
+
+.stamen::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 17px;
+  left: -4px;
+  top: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    #ffe878, #dc921e 75%);
+  box-shadow: 0 0 8px #f4c15b;
+}
+
+.stamen.s1 { transform: translateZ(90px) rotate(-38deg); }
+.stamen.s2 { transform: translateZ(90px) rotate(-18deg); }
+.stamen.s3 { transform: translateZ(90px) rotate(0deg); }
+.stamen.s4 { transform: translateZ(90px) rotate(18deg); }
+.stamen.s5 { transform: translateZ(90px) rotate(38deg); }
+
+/* Background glow */
+
+.glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: rgba(255, 210, 220, .07);
+  filter: blur(40px);
+  top: 70px;
+  left: 20px;
+}
+
+.title {
+  position: fixed;
+  bottom: 35px;
+  text-align: center;
+  width: 100%;
+  color: #e9d9dc;
+  letter-spacing: 5px;
+  font-size: 17px;
+  text-shadow: 0 0 12px #e9b9c5;
+}
+
+.hint {
+  position: fixed;
+  top: 25px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #b9c7c7;
+}
+
+/* Mobile */
+
+@media(max-width: 480px) {
+  .plant {
+    transform: scale(.8);
+  }
+  .title {
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hint">DRAG TO ROTATE THE FLOWER</div>
+
+<div class="scene" id="scene">
+  <div class="glow"></div>
+
+  <div class="plant" id="plant">
+
+    <div class="stem"></div>
+
+    <div class="leaf one"></div>
+    <div class="leaf two"></div>
+    <div class="leaf three"></div>
+
+    <div class="flower" id="flower">
+
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+
+      <div class="center"></div>
+
+      <div class="stamen s1"></div>
+      <div class="stamen s2"></div>
+      <div class="stamen s3"></div>
+      <div class="stamen s4"></div>
+      <div class="stamen s5"></div>
+
+    </div>
+  </div>
+</div>
+
+<div class="title">L I L Y · E L E G A N C E</div>
+
+<script>
+const scene = document.getElementById("scene");
+const plant = document.getElementById("plant");
+
+let dragging = false;
+let startX = 0;
+let startY = 0;
+let rotationY = 0;
+let rotationX = 0;
+
+scene.addEventListener("pointerdown", (e) => {
+  dragging = true;
+  startX = e.clientX;
+  startY = e.clientY;
+  scene.setPointerCapture(e.pointerId);
+});
+
+scene.addEventListener("pointermove", (e) => {
+  if (!dragging) return;
+
+  const dx = e.clientX - startX;
+  const dy = e.clientY - startY;
+
+  rotationY += dx * 0.6;
+  rotationX = Math.max(-35, Math.min(35,
+    rotationX - dy * 0.4));
+
+  plant.style.animation = "none";
+  plant.style.transform =
+    `rotateX(${rotationX - 8}deg) rotateY(${rotationY}deg)`;
+
+  startX = e.clientX;
+  startY = e.clientY;
+});
+
+function stopDrag() {
+  dragging = false;
+}
+
+scene.addEventListener("pointerup", stopDrag);
+scene.addEventListener("pointercancel", stopDrag);
+</script>
+
+</body>
+</html>
+
